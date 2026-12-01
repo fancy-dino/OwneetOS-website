@@ -9,6 +9,11 @@
     </ol>
   </nav>
 
+  <div class="pdf">
+    <div><h3>{{ t('pdf.title') }}</h3><p>{{ t('pdf.text') }}</p></div>
+    <a class="btn primary small" [href]="pdfFile()" download><app-icon name="download" />{{ pdfButton() }}</a>
+  </div>
+
   @for (section of sections; track section.id; let i = $index) {
     <section class="part" [id]="section.id">
       <h2><span class="num">{{ number(section.id, i) }}</span>{{ t('sec.' + section.id) }}</h2>

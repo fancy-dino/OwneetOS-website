@@ -9,6 +9,8 @@ import french from '../../../../i18n/fr.json';
 import spanish from '../../../../i18n/es.json';
 import { AppComponent } from './app.component';
 import { routes } from '../../../app.routes';
+import { statSync } from 'node:fs';
+import { USER_GUIDE_MB, userGuideFile } from '../../../shared/links/links.data';
 import { I18nService } from '../../services/i18n/i18n.service';
 
 const OTHERS = { italian, german, french, spanish };
@@ -65,8 +67,18 @@ describe('AppComponent', () => {
     expect(page.querySelectorAll('.keys tbody tr').length).toBe(9);
     expect(page.querySelector('a[href="owneetos.asc"]')?.textContent).toBe('la nostra chiave pubblica');
     expect(page.querySelector('#download')?.textContent).toContain('Scarica OwneetOS in alto a destra');
+    const pdf = page.querySelector('.pdf a');
+    expect(pdf?.getAttribute('href')).toBe('user-guide/OwneetOS-User-Guide-it.pdf');
+    expect(pdf?.textContent?.trim()).toBe('Scarica il PDF (4 MB)');
     expect(page.textContent).not.toContain('@');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain('Come installare OwneetOS');
+  });
+
+  it('has the complete guide in PDF in every language, its size as its button says', () => {
+    for (const lang of ['en', 'it', 'de', 'fr', 'es']) {
+      const bytes = statSync(`public/${userGuideFile(lang)}`).size;
+      expect(Math.round(bytes / 1e6)).toBe(USER_GUIDE_MB);
+    }
   });
 
   it('has every text of the guide in every language', () => {

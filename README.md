@@ -56,6 +56,10 @@ public/                       files served as they are: the fonts; the icons (fa
                               (share-picture.png) made from the logo and the palettes by
                               node scripts/make-favicon.mjs and node scripts/make-share-picture.mjs
                               (this one with Chromium): run them again when either changes
+                              ; the complete user guide in PDF, one per language (user-guide/),
+                              made by tools/user-guide in the code repository and copied here at
+                              every version of the guide (their size in MB: USER_GUIDE_MB in
+                              src/app/shared/links/links.data.ts, checked by ng test)
 scripts/                      also not-found-page.mjs and sitemap.mjs, run after ng build
 src/app/core/services/        app-wide services (i18n, head, theme, sections, notice)
 src/app/shared/components/    components used in several places (icon, rich-text, wordmark)

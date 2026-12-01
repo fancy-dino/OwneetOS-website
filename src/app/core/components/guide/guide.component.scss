@@ -1,13 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The guide as in demo 7.3: the list of its parts, numbered parts, procedures in boxes, the
 // requirements in two aligned columns, the keys in a table, pictures two by two, our drawings in
-// the palette's colours.
+// the palette's colours; the complete guide in PDF in a box under the list of parts.
 .toc {
   background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px; margin-bottom: 36px;
   b { font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   ol { margin: 10px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
   li { margin: 3px 0; break-inside: avoid; }
   a { color: var(--fg); text-decoration: none; &:hover { color: var(--accent); } }
+}
+.pdf {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px; margin: -20px 0 36px;
+  h3 { font-size: 17px; font-weight: 500; color: var(--fg); margin: 0 0 4px; }
+  p { margin: 0; font-size: 15px; }
+  app-icon { width: 18px; height: 18px; }
 }
 .part { margin: 0 0 48px; scroll-margin-top: calc(var(--head) + 20px); }
 h2 {
