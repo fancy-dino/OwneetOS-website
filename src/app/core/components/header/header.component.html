@@ -36,9 +36,10 @@
         <app-icon class="to-light" name="sun" /><app-icon class="to-dark" name="moon" />
       </button>
       <a class="btn primary small get" [routerLink]="i18n.path()" fragment="download">{{ i18n.t('nav.get') }}</a>
+      <!-- on a phone only its icon shows: its name stays for screen readers (open item 50) -->
       <button class="menu-btn" type="button" aria-controls="menu" [attr.aria-expanded]="menuOpen()"
-        (click)="menuOpen.set(!menuOpen())">
-        <app-icon [name]="menuOpen() ? 'x' : 'menu'" />{{ i18n.t('nav.menu') }}
+        [attr.aria-label]="i18n.t('nav.menu')" (click)="menuOpen.set(!menuOpen())">
+        <app-icon [name]="menuOpen() ? 'x' : 'menu'" /><span class="label">{{ i18n.t('nav.menu') }}</span>
       </button>
     </div>
   </nav>

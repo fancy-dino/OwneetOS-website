@@ -126,6 +126,9 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     const header = fixture.nativeElement as HTMLElement;
     expect([...header.querySelectorAll('#menu a')].map((a) => a.textContent?.trim())).toEqual(['Plug it.', 'Play it.', 'Own it!']);
+    // on a phone the Menu button shows only its icon: its name stays for screen readers (open item 50)
+    expect(header.querySelector('.menu-btn')?.getAttribute('aria-label')).toBe(header.querySelector('.menu-btn .label')?.textContent);
+    expect(header.querySelector('.menu-btn')?.getAttribute('aria-label')).toBeTruthy();
   });
 
   it('offers the languages in a menu, each in its own name, and switches the theme', async () => {

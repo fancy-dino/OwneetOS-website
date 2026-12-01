@@ -60,7 +60,17 @@ ul.lang-list {
   .get { display: none; }
 }
 
-// On a phone the languages' button keeps only its globe and arrow
+// On a phone the languages' button keeps only its globe and arrow, the Menu button only its icon, and the header's
+// parts come closer (demo 7.8n; open item 50: the header needed 411 px, the Menu button went past the edge)
 @media (max-width: 640px) {
+  .nav { gap: 12px; }
+  .end { gap: 8px; }
   .hdr-btn .code { display: none; }
+  .menu-btn { width: 36px; height: 36px; padding: 0; justify-content: center; }
+  .menu-btn .label { display: none; }
+}
+
+// Below 360 px the logo shows only its symbol, the gamepad "O"
+@media (max-width: 359px) {
+  .logo { width: 30px; overflow: hidden; }
 }
